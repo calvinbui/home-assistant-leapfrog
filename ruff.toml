@@ -1,0 +1,7 @@
+line-length = 110
+target-version = "py314"
+src = ["."]
+
+[lint]
+# Home Assistant declares these entity attributes as instance variables.
+extend-ignore = ["RUF012"]

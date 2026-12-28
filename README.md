@@ -1,0 +1,75 @@
+# LeapFrog Baby Care for Home Assistant
+
+Control LeapFrog LF925HD cameras from Home Assistant. It needs the
+[LeapFrog Baby Care RTSP bridge](https://github.com/calvinbui/leapfrog-baby-care-bridge)
+with `LEAPFROG_CONTROL_TOKEN` set.
+
+## Installation
+
+Copy `custom_components/leapfrog_baby_care` into the `custom_components` folder of
+your Home Assistant configuration and restart Home Assistant. Add **LeapFrog Baby
+Care** under **Settings > Devices & services**, then enter the bridge's host, control
+port and control token.
+
+## Entities
+
+Each camera gets:
+
+| Entity | Controls |
+|---|---|
+| Camera | Live video and sound |
+| Night light | On/off, colour, brightness and the rainbow, sun and ocean effects |
+| Night light auto brightness | Let the camera set the brightness |
+| Night light timer, Sound timer | Non-stop, 15, 30 or 60 minutes |
+| Sounds | Play melodies and soothing sounds, stop, volume (five steps) |
+| Night vision | Colour or black and white |
+| Parking mode | Turn the camera and microphone off |
+
+Video stops while a camera is parked.
+
+## Pan and tilt
+
+The `leapfrog_baby_care.ptz` action pans and tilts a camera. For arrows on top of
+the video that move while you hold them, use the
+[WebRTC Camera card](https://github.com/AlexxIT/WebRTC):
+
+```yaml
+type: custom:webrtc-camera
+entity: camera.leapfrog_camera_1
+ptz:
+  service: leapfrog_baby_care.ptz
+  data_start_left: {entity_id: camera.leapfrog_camera_1, direction: left, hold: true}
+  data_start_right: {entity_id: camera.leapfrog_camera_1, direction: right, hold: true}
+  data_start_up: {entity_id: camera.leapfrog_camera_1, direction: up, hold: true}
+  data_start_down: {entity_id: camera.leapfrog_camera_1, direction: down, hold: true}
+  data_end_left: &stop {entity_id: camera.leapfrog_camera_1, direction: stop}
+  data_end_right: *stop
+  data_end_up: *stop
+  data_end_down: *stop
+```
+
+A held move ends by itself after 10 seconds.
+
+## Faster video
+
+The card uses MSE for the camera's AAC audio, which adds about a second of delay.
+To use WebRTC with sound, add an Opus track in the card's go2rtc and point the
+card at that stream with `url: nursery` and `mode: webrtc,mse`:
+
+```yaml
+streams:
+  nursery:
+    - rtsp://<host>:8554/leapfrog_1
+    - ffmpeg:nursery#audio=opus
+```
+
+## Tests
+
+The tests run the integration against the bridge's control API and a simulated
+camera. Clone the bridge next to this repository, or set `LEAPFROG_BRIDGE_REPO` to
+its path.
+
+```sh
+pip install -r requirements_test.txt
+pytest
+```

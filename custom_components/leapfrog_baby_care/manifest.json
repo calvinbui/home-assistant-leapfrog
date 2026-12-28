@@ -1,0 +1,18 @@
+{
+  "domain": "leapfrog_baby_care",
+  "name": "LeapFrog Baby Care",
+  "codeowners": [
+    "@calvinbui"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "ffmpeg",
+    "stream"
+  ],
+  "documentation": "https://forgejo.bui.ng/calvin/home-assistant-leapfrog",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://forgejo.bui.ng/calvin/home-assistant-leapfrog/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
