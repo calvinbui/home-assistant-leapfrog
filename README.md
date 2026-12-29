@@ -6,8 +6,9 @@ with `LEAPFROG_CONTROL_TOKEN` set.
 
 ## Installation
 
-Copy `custom_components/leapfrog_baby_care` into the `custom_components` folder of
-your Home Assistant configuration and restart Home Assistant. Add **LeapFrog Baby
+Add this repository to the Home Assistant Marketplace (HACS before 2026.11) as a
+custom integration and install it, or copy `custom_components/leapfrog_baby_care`
+into the `custom_components` folder of your configuration. Restart Home Assistant, add **LeapFrog Baby
 Care** under **Settings > Devices & services**, then enter the bridge's host, control
 port and control token.
 
