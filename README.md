@@ -32,7 +32,7 @@ Each camera gets:
 | Motion recording | Record motion to the app's event log. Needs motion detection |
 | Temperature detection, Maximum temperature, Minimum temperature | The app's temperature alert |
 | Camera LEDs | Turn the camera's status lights on or off |
-| Video quality | Restarts that camera's video. The camera refuses to change this while the parent viewer is on |
+| Video quality | Restarts that camera's video. The camera switches to 720p and refuses changes while the parent viewer is on. Video that starts then restarts at the chosen quality once the viewer is off |
 
 Video stops while a camera is parked.
 
