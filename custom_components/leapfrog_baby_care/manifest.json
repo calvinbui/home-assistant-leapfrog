@@ -9,10 +9,10 @@
     "ffmpeg",
     "stream"
   ],
-  "documentation": "https://forgejo.bui.ng/calvin/home-assistant-leapfrog",
+  "documentation": "https://github.com/calvinbui/home-assistant-leapfrog",
   "integration_type": "hub",
   "iot_class": "local_push",
-  "issue_tracker": "https://forgejo.bui.ng/calvin/home-assistant-leapfrog/issues",
+  "issue_tracker": "https://github.com/calvinbui/home-assistant-leapfrog/issues",
   "requirements": [],
   "version": "0.1.0"
 }
