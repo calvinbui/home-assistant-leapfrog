@@ -82,3 +82,12 @@ its path.
 pip install -r requirements_test.txt
 pytest
 ```
+
+## Credits
+
+The icon in `custom_components/leapfrog_baby_care/brand` is the LeapFrog Baby Care
+app's icon (`com.leapfrog.babycare.app`), with its corners rounded. The icon and the
+LeapFrog name belong to LeapFrog and its owners. They are used only to identify the
+cameras this works with, and aren't covered by this repository's licence.
+
+Independent project, unaffiliated with LeapFrog, VTech or ThroughTek.
