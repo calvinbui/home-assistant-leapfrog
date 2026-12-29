@@ -21,9 +21,17 @@ Each camera gets:
 | Night light | On/off, colour, brightness and the rainbow, sun and ocean effects |
 | Night light auto brightness | Let the camera set the brightness |
 | Night light timer, Sound timer | Non-stop, 15, 30 or 60 minutes |
-| Sounds | Play melodies and soothing sounds, stop, volume (five steps) |
+| Sound | Pick a melody or soothing sound, or turn it off |
+| Sounds | The same as a media player, with volume (five steps) |
+| Sleep profile | The camera's own mix of light and sound for sleep |
 | Night vision | Colour or black and white |
 | Parking mode | Turn the camera and microphone off |
+| Temperature, Humidity | Room readings from the camera, updated about every 30 seconds |
+| Motion detection, Sound detection | Off, or low, medium or high sensitivity |
+| Motion recording | Record motion to the app's event log. Needs motion detection |
+| Temperature detection, Maximum temperature, Minimum temperature | The app's temperature alert |
+| Camera LEDs | Turn the camera's status lights on or off |
+| Video quality | Restarts that camera's video. The camera refuses to change this while the parent viewer is on |
 
 Video stops while a camera is parked.
 
